@@ -1,26 +1,148 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #05070b;
+  --bg-elevated: #0a0f18;
+  --fg: #e8eef7;
+  --fg-muted: #8b9bb0;
+  --accent: #7ee0ff;
+  --accent-dim: rgba(126, 224, 255, 0.14);
+  --accent-warm: #d4a574;
+  --glass: rgba(14, 22, 36, 0.55);
+  --glass-strong: rgba(10, 16, 28, 0.72);
+  --glass-border: rgba(126, 224, 255, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
+  --aurora-a: rgba(56, 189, 200, 0.18);
+  --aurora-b: rgba(90, 120, 255, 0.1);
+  --aurora-c: rgba(212, 165, 116, 0.08);
+  --danger: #ff6b8a;
+  --radius: 1.25rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent-warm: var(--accent-warm);
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+  --color-glass-border: var(--glass-border);
+  --font-display: var(--font-syne);
+  --font-sans: var(--font-instrument);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(126, 224, 255, 0.28);
+  color: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, var(--aurora-a), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 10%, var(--aurora-b), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, var(--aurora-c), transparent 55%),
+    linear-gradient(180deg, #05070b 0%, #070b12 40%, #05070b 100%);
+}
+
+.atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.glass-strong {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.display {
+  font-family: var(--font-syne), system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.room-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 7.5rem 1.25rem 5rem;
+}
+
+@media (min-width: 768px) {
+  .room-shell {
+    padding: 8.5rem 2rem 6rem;
+  }
+}
+
+.leaflet-container {
+  background: #0a0f18;
+  font: inherit;
+}
+
+.leaflet-control-attribution {
+  background: rgba(5, 7, 11, 0.7) !important;
+  color: var(--fg-muted) !important;
+  backdrop-filter: blur(8px);
 }
