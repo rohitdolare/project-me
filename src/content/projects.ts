@@ -1,30 +1,30 @@
 import type { Project } from "@/lib/types";
 
 export const codingIntro = {
-  headline: "The lab",
-  body: "Coding isn’t a job title. It’s a lifelong craft I’m refusing to plateau in. Systems, interfaces, the strange pleasure of making something exist that didn’t.",
+  headline: "Projects",
+  body: "Coding is one of the biggest skills I want to master. Here are things I’m building and learning from.",
 };
 
 export const projects: Project[] = [
   {
-    title: "Living Digital Home",
+    title: "This personal website",
     status: "active",
     summary:
-      "A cinematic personal world — glass, motion, rooms of becoming. Not a portfolio template.",
-    stack: ["Next.js", "R3F", "Framer Motion", "Tailwind"],
+      "My digital home — glass UI, live chess stats, photography links, travel map, and life updates.",
+    stack: ["Next.js", "React Three Fiber", "Framer Motion", "Tailwind"],
   },
   {
-    title: "Systems practice",
+    title: "Learning by building",
     status: "active",
     summary:
-      "Ongoing experiments in architecture, APIs, and interfaces that feel inevitable.",
+      "Small projects to get better at TypeScript, React, APIs, and clean UI.",
     stack: ["TypeScript", "React", "Node"],
   },
   {
-    title: "Open experiments",
+    title: "Side experiments",
     status: "paused",
     summary:
-      "Side builds that teach more than they ship. Logged here so they don’t vanish.",
+      "Ideas I’m exploring. Some will grow into real projects later.",
     stack: ["Various"],
   },
 ];

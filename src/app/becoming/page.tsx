@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { RoomHeader } from "@/components/glass/RoomHeader";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { Reveal } from "@/components/motion/Reveal";
-import { pillars } from "@/content/becoming";
+import { pillars, becomingIntro } from "@/content/becoming";
 import { cn } from "@/lib/utils";
 
 export default function BecomingPage() {
@@ -15,9 +15,9 @@ export default function BecomingPage() {
   return (
     <main className="room-shell">
       <RoomHeader
-        room="Constellation · Becoming"
-        title="Six forges. One self."
-        body="Not progress bars. Nodes in a private constellation — tap a star, read the signal."
+        room={becomingIntro.eyebrow}
+        title={becomingIntro.title}
+        body={becomingIntro.body}
       />
 
       <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
@@ -28,9 +28,9 @@ export default function BecomingPage() {
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="glass-strong flex h-28 w-28 items-center justify-center rounded-full text-center">
                 <p className="display text-sm font-semibold leading-tight text-accent">
-                  Stronger
+                  Keep
                   <br />
-                  not finished
+                  growing
                 </p>
               </div>
             </div>
@@ -78,7 +78,7 @@ export default function BecomingPage() {
             >
               <GlassPanel strong className="min-h-[280px] p-8">
                 <p className="text-[10px] uppercase tracking-[0.24em] text-accent">
-                  Node · {current.id}
+                  Focus area
                 </p>
                 <h2 className="display mt-3 text-4xl font-semibold">{current.name}</h2>
                 <p className="mt-2 text-lg text-accent-warm">{current.signal}</p>

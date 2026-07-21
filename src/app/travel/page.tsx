@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { TravelRoom } from "@/components/travel/TravelRoom";
 
 export const metadata: Metadata = {
-  title: "Atlas",
+  title: "Travel",
 };
 
 export default function TravelPage() {

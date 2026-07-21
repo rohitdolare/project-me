@@ -1,33 +1,33 @@
 export const storyChapters = [
   {
     id: "mask",
-    title: "The quiet surface",
-    body: "Around strangers, I go quiet. Not empty — measuring. Depth before volume. Once someone becomes close, the volume flips: humor, energy, a little clumsiness. I don’t collect acquaintances. I forge a few real ones.",
+    title: "How I am with people",
+    body: "I’m quiet around people I don’t know. Once someone becomes a close friend, I’m funny, energetic, and a little clumsy. I prefer a few deep friendships over many casual ones.",
   },
   {
     id: "aim",
-    title: "What success actually means",
-    body: "Success that ends with me is incomplete. Family comfortable. Friends rising. People around me sharper because I was in the room. If I’m remembered, let it be for presence — not trophies.",
+    title: "What I want from life",
+    body: "I don’t want success only for myself. I want my family to live comfortably, my friends to do well, and the people around me to feel better because I was there. If I’m remembered, I hope it’s for being a good person — not only for achievements.",
   },
   {
     id: "north-star",
-    title: "Biggest inspiration",
-    body: "Virat Kohli. Not the highlight reels — the discipline underneath them. Fitness, mindset, consistency, relentless self-improvement. When I think about becoming the strongest version of myself, that’s the standard I’m measuring against.",
+    title: "My biggest inspiration",
+    body: "Virat Kohli. I admire his discipline, fitness, mindset, consistency, and hunger to improve — not just his records. When I think about becoming the strongest version of myself, that’s the standard I look at.",
   },
   {
     id: "engine",
-    title: "The endless forge",
-    body: "Life is not a finish line. It’s six forges running at once: body, mind, craft, emotion, creation, connection. I don’t want perfection. I want motion. The fear isn’t failure — it’s dying with unused voltage.",
+    title: "How I want to grow",
+    body: "I want to get stronger physically, mentally, professionally, emotionally, creatively, and socially. I don’t need perfection. I need progress. My biggest fear isn’t failing — it’s reaching the end of life without using my full potential.",
   },
   {
     id: "friction",
-    title: "The known enemy",
-    body: "I often know the next move. Action is the bottleneck. Overthink. Hesitate. Step back from the center of the frame. This site exists partly as a weapon against that — a public commitment to move.",
+    title: "What holds me back",
+    body: "I often know what I should do, but I struggle to start. I overthink. I hesitate. This website is one way I push myself to act instead of only planning.",
   },
 ];
 
 export const philosophy = {
-  headline: "Stronger, not finished",
+  headline: "I want to grow in every area of life",
   pillars: [
     "Physically",
     "Mentally",

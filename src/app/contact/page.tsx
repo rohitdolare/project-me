@@ -7,15 +7,15 @@ import { SocialPills } from "@/components/glass/SocialPills";
 import { profile } from "@/content/profile";
 
 export const metadata: Metadata = {
-  title: "Signal",
+  title: "Contact",
 };
 
 export default function ContactPage() {
   return (
     <main className="room-shell flex min-h-[70vh] flex-col justify-center">
       <RoomHeader
-        room="Signal · Contact"
-        title="Send a frequency."
+        room="Contact"
+        title="Let’s connect"
         body={profile.contactInvite}
       />
 
@@ -26,7 +26,7 @@ export default function ContactPage() {
       <Reveal>
         <GlassPanel strong className="max-w-xl p-8 md:p-10">
           <p className="text-[10px] uppercase tracking-[0.24em] text-accent">
-            Open channel
+            Email
           </p>
           <a
             href={`mailto:${profile.email}`}
@@ -41,7 +41,7 @@ export default function ContactPage() {
               rel="noreferrer"
               className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm hover:text-accent"
             >
-              {profile.instagramHandle} <ArrowUpRight size={14} />
+              Instagram {profile.instagramHandle} <ArrowUpRight size={14} />
             </a>
             <a
               href={profile.chessUrl}
@@ -53,8 +53,7 @@ export default function ContactPage() {
             </a>
           </div>
           <p className="mt-6 text-sm leading-relaxed text-fg-muted">
-            No corporate pitch deck required. If the signal is real — code, trail,
-            frame, or long game — reach out.
+            Happy to talk about coding, photography, travel, cricket, or chess.
           </p>
         </GlassPanel>
       </Reveal>

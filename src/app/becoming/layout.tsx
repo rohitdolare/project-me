@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Becoming",
+  title: "Growth",
 };
 
 export default function BecomingLayout({

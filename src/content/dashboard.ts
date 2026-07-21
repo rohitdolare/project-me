@@ -1,68 +1,68 @@
 import type { SignalEntry, StatusField } from "@/lib/types";
 
 export const currentFocus = {
-  primary: "Ship this living digital home",
-  secondary: "Gym + reading + lens discipline",
+  primary: "Building this personal website",
+  secondary: "Also: gym, reading, photography practice",
 };
 
 export const statusFields: StatusField[] = [
   {
-    label: "Build",
-    value: "Living Digital Home",
-    detail: "Next.js · glass · R3F — a world, not a portfolio",
+    label: "Coding",
+    value: "This website",
+    detail: "Next.js, animations, and a cleaner personal home",
   },
   {
     label: "Reading",
-    value: "Deep work in rotation",
-    detail: "One book open. No stack theater.",
+    value: "One book at a time",
+    detail: "Trying to finish more, start less",
   },
   {
-    label: "Training",
-    value: "Gym — showing up",
-    detail: "Consistency over spectacle",
+    label: "Gym",
+    value: "Showing up consistently",
+    detail: "Building the habit first",
   },
   {
-    label: "Lens",
+    label: "Photography",
     value: "@_r_vision",
-    detail: "Photography · Instagram darkroom",
+    detail: "Practice shots + Instagram",
   },
   {
-    label: "Board",
+    label: "Chess",
     value: "rohit_is_learning",
-    detail: "Live Chess.com pulse below",
+    detail: "Live rating from Chess.com below",
   },
   {
-    label: "Field",
-    value: "Next road / trek queued",
-    detail: "Maps waiting to be walked",
+    label: "Travel",
+    value: "Planning the next trip",
+    detail: "Road trips, treks, and new places",
   },
 ];
 
 export const atmosphere = [
   {
     label: "Anime",
-    value: "Growth arcs. Perseverance. Shadow work.",
+    value: "I like stories about growth, friendship, and becoming stronger.",
   },
   {
-    label: "Mood",
-    value: "Building in silence. Moving anyway.",
+    label: "Right now",
+    value: "Quietly building — and trying to act more, overthink less.",
   },
 ];
 
 export const signalLog: SignalEntry[] = [
   {
     date: "2026-07",
-    title: "World online",
-    note: "First public cut of the digital home. Glass, motion, rooms.",
+    title: "Website launched",
+    note: "First version of my personal site is live.",
   },
   {
     date: "2026-06",
-    title: "Forge reset",
-    note: "Re-centered on four disciplines: gym, reading, code, lens.",
+    title: "Back to basics",
+    note: "Focused again on gym, reading, coding, and photography.",
   },
   {
     date: "2026-05",
-    title: "Action over theory",
-    note: "Named the bottleneck: hesitation. Started treating it as a boss fight.",
+    title: "Less thinking, more doing",
+    note: "I named my biggest problem: hesitation. Working on it.",
   },
 ];

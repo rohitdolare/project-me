@@ -6,25 +6,25 @@ import { storyChapters, philosophy } from "@/content/story";
 import { quotes } from "@/content/quotes";
 
 export const metadata: Metadata = {
-  title: "Story",
+  title: "About",
 };
 
 export default function StoryPage() {
   return (
     <main className="room-shell">
       <RoomHeader
-        room="Cinema · Story"
-        title="The plot so far"
-        body="Not an about page. Chapters with tension — quiet surface, sharp aim, endless forge, known enemy."
+        room="About"
+        title="A little about me"
+        body="Who I am, what I care about, and what I’m trying to become."
       />
 
       <div className="grid gap-4">
         {storyChapters.map((chapter, i) => (
           <Reveal key={chapter.id} delay={i * 0.05}>
-            <GlassPanel className="grid gap-4 p-6 md:grid-cols-[140px_1fr] md:p-8">
+            <GlassPanel className="grid gap-4 p-6 md:grid-cols-[160px_1fr] md:p-8">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.24em] text-accent">
-                  Act {String(i + 1).padStart(2, "0")}
+                  {String(i + 1).padStart(2, "0")}
                 </p>
                 <h2 className="display mt-2 text-2xl font-semibold">{chapter.title}</h2>
               </div>

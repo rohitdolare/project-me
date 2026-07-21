@@ -1,62 +1,62 @@
 import type { Discipline } from "@/lib/types";
 
 export const forgeIntro = {
-  headline: "The forge",
-  body: "Four disciplines under heat. No streak cosplay. Just the work that compounds.",
+  headline: "Habits I’m building",
+  body: "Four habits I want to keep for years. No fake streak numbers — just honest focus.",
 };
 
 export const disciplines: Discipline[] = [
   {
     id: "gym",
     name: "Gym",
-    focus: "Show up. Load. Recover. Repeat.",
-    ritual: "Sessions logged by presence, not vanity metrics.",
+    focus: "Show up, train, recover, repeat.",
+    ritual: "Consistency matters more than perfect workouts.",
   },
   {
     id: "reading",
     name: "Reading",
-    focus: "One serious book in the chamber.",
-    ritual: "Pages over playlists of unfinished titles.",
+    focus: "Finish one good book before starting another.",
+    ritual: "Read a little every day.",
   },
   {
     id: "coding",
     name: "Coding",
-    focus: "Ship. Refactor. Learn the hard layer.",
-    ritual: "Daily contact with the craft.",
+    focus: "Build things, learn hard topics, ship often.",
+    ritual: "Touch code almost every day.",
   },
   {
     id: "photography",
     name: "Photography",
-    focus: "Hunt light worth keeping.",
-    ritual: "Frames that could live on a wall.",
+    focus: "Take photos worth keeping and sharing.",
+    ritual: "Practice with intention, not only random snaps.",
   },
 ];
 
 export const dreams = [
-  "A life that lifts the people near it",
-  "Financial quiet — not flash",
-  "Health that lasts decades",
-  "Friends who become legends in their own right",
-  "Travel as a recurring system, not a fantasy",
-  "Software that feels inevitable",
-  "Photographs that stop people mid-scroll",
+  "A happy family",
+  "Financial freedom without showing off",
+  "Good long-term health",
+  "Lifelong genuine friends",
+  "Travel often",
+  "Build excellent software",
+  "Take photos people love",
 ];
 
 export const goals = [
   {
-    title: "Act before the spiral",
-    detail: "Convert knowing into motion. Daily.",
+    title: "Take action faster",
+    detail: "Stop overthinking. Start the next step the same day.",
   },
   {
-    title: "Master the craft",
-    detail: "Exceptional engineer. Lifelong student.",
+    title: "Become a strong engineer",
+    detail: "Keep learning and building for years.",
   },
   {
-    title: "Build the body",
-    detail: "Strength and discipline as default state.",
+    title: "Get physically stronger",
+    detail: "Make gym a normal part of life.",
   },
   {
-    title: "Own the lens",
-    detail: "Wallpaper-grade work. Memory with teeth.",
+    title: "Improve my photography",
+    detail: "Create photos that feel like wallpapers.",
   },
 ];

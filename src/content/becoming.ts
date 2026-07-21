@@ -1,5 +1,11 @@
 import type { PillarId } from "@/lib/types";
 
+export const becomingIntro = {
+  eyebrow: "Growth",
+  title: "Six areas I’m working on",
+  body: "Click any area to see what I’m focusing on. This is not a scoreboard — it’s a reminder of how I want to grow.",
+};
+
 export const pillars: {
   id: PillarId;
   name: string;
@@ -9,37 +15,37 @@ export const pillars: {
   {
     id: "physical",
     name: "Physical",
-    signal: "Body as instrument",
-    focus: "Gym consistency. Capacity before aesthetics.",
+    signal: "Build a strong body",
+    focus: "Go to the gym regularly. Get stronger and healthier over time.",
   },
   {
     id: "mental",
     name: "Mental",
-    signal: "Clarity under noise",
-    focus: "Reading as training. Chess as patience practice.",
+    signal: "Stay sharp and calm",
+    focus: "Read more. Play chess to practice patience and clear thinking.",
   },
   {
     id: "professional",
     name: "Professional",
-    signal: "Craft without ceiling",
-    focus: "Become an exceptional engineer. Learn for life.",
+    signal: "Become a great engineer",
+    focus: "Keep learning software development and improve my craft for life.",
   },
   {
     id: "emotional",
     name: "Emotional",
-    signal: "Depth without collapse",
-    focus: "Fewer friendships. Higher voltage. Show up.",
+    signal: "Handle life with maturity",
+    focus: "Build deep friendships and show up for people who matter.",
   },
   {
     id: "creative",
     name: "Creative",
-    signal: "Light as memory",
-    focus: "Photography that could hang as wallpaper — or haunt.",
+    signal: "Capture beautiful moments",
+    focus: "Practice photography until my photos feel wallpaper-worthy.",
   },
   {
     id: "social",
     name: "Social",
-    signal: "Presence that lifts",
-    focus: "Leave people better. Not louder — better.",
+    signal: "Make people better",
+    focus: "Be someone whose presence helps friends and family grow.",
   },
 ];

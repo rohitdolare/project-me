@@ -8,7 +8,7 @@ import { profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Lab",
+  title: "Projects",
 };
 
 const statusColor = {
@@ -20,7 +20,7 @@ const statusColor = {
 export default function CodingPage() {
   return (
     <main className="room-shell">
-      <RoomHeader room="Lab · Coding" title={codingIntro.headline} body={codingIntro.body} />
+      <RoomHeader room="Projects" title={codingIntro.headline} body={codingIntro.body} />
 
       <div className="grid gap-4">
         {projects.map((project, i) => (
@@ -71,7 +71,7 @@ export default function CodingPage() {
         <GlassPanel strong className="flex flex-wrap items-center justify-between gap-4 p-6">
           <div>
             <p className="text-[10px] uppercase tracking-[0.2em] text-accent">GitHub</p>
-            <p className="mt-1 text-fg-muted">Wire your profile when ready — structure is waiting.</p>
+            <p className="mt-1 text-fg-muted">More code will appear here as I ship projects.</p>
           </div>
           <a
             href={profile.github}

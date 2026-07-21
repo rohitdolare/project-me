@@ -1,25 +1,25 @@
 export const cricket = {
   tag: "Biggest inspiration",
   headline: "Virat Kohli",
-  subhead: "Discipline over highlight reels",
-  body: "Not the records — the standard. Fitness, mindset, consistency, relentless self-improvement. The field as forge. If I’m building the strongest version of myself, this is the blueprint I’m watching.",
+  subhead: "I admire his discipline more than his records",
+  body: "Kohli inspires me because of his fitness, mindset, consistency, and hunger to keep improving. When I think about becoming the strongest version of myself, he is the example I look at.",
   why: [
-    { label: "Discipline", detail: "Standards that don’t negotiate with mood" },
-    { label: "Fitness", detail: "Body as a long-game instrument" },
-    { label: "Mindset", detail: "Pressure as training, not theater" },
-    { label: "Consistency", detail: "Showing up when the highlight reel is off" },
+    { label: "Discipline", detail: "High standards every day, not only on big days" },
+    { label: "Fitness", detail: "Treats the body as part of the craft" },
+    { label: "Mindset", detail: "Stays hungry under pressure" },
+    { label: "Consistency", detail: "Shows up again and again" },
   ],
   photos: [
     {
       src: "/inspiration/kohli/portrait.jpg",
       alt: "Virat Kohli portrait",
-      caption: "Presence",
+      caption: "Portrait",
       credit: "Anand Anil · CC BY-SA 4.0 · Wikimedia",
     },
     {
       src: "/inspiration/kohli/batting.jpg",
       alt: "Virat Kohli batting",
-      caption: "Craft under lights",
+      caption: "Batting",
       credit: "Wikimedia Commons",
     },
     {
@@ -31,19 +31,19 @@ export const cricket = {
     {
       src: "/inspiration/kohli/ipl-2015.jpg",
       alt: "Virat Kohli at the 2015 IPL opening ceremony",
-      caption: "Stage",
+      caption: "IPL 2015",
       credit: "Bollywood Hungama · CC BY 3.0 · Wikimedia",
     },
     {
       src: "/inspiration/kohli/formal.jpg",
       alt: "Virat Kohli, December 2017",
-      caption: "Composure",
+      caption: "Formal",
       credit: "PMO India · GODL · Wikimedia",
     },
     {
       src: "/inspiration/kohli/padma.jpg",
       alt: "Virat Kohli receiving a national sports honour",
-      caption: "Standard",
+      caption: "Award moment",
       credit: "President’s Secretariat · GODL · Wikimedia",
     },
   ],

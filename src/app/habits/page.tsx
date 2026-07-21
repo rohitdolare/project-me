@@ -5,20 +5,20 @@ import { Reveal } from "@/components/motion/Reveal";
 import { disciplines, dreams, forgeIntro, goals } from "@/content/habits";
 
 export const metadata: Metadata = {
-  title: "Forge",
+  title: "Habits",
 };
 
 export default function HabitsPage() {
   return (
     <main className="room-shell">
-      <RoomHeader room="Forge · Disciplines" title={forgeIntro.headline} body={forgeIntro.body} />
+      <RoomHeader room="Habits" title={forgeIntro.headline} body={forgeIntro.body} />
 
       <div className="grid gap-4 md:grid-cols-2">
         {disciplines.map((d, i) => (
           <Reveal key={d.id} delay={i * 0.05}>
             <GlassPanel className="h-full p-6">
               <p className="text-[10px] uppercase tracking-[0.22em] text-accent">
-                Discipline · {String(i + 1).padStart(2, "0")}
+                Habit {String(i + 1).padStart(2, "0")}
               </p>
               <h2 className="display mt-3 text-3xl font-semibold">{d.name}</h2>
               <p className="mt-3 text-fg">{d.focus}</p>
@@ -32,7 +32,7 @@ export default function HabitsPage() {
         <Reveal>
           <GlassPanel strong className="p-6 md:p-8">
             <p className="text-[10px] uppercase tracking-[0.22em] text-accent-warm">
-              Active goals
+              Current goals
             </p>
             <ul className="mt-5 space-y-5">
               {goals.map((g) => (
@@ -48,7 +48,7 @@ export default function HabitsPage() {
         <Reveal delay={0.08}>
           <GlassPanel className="p-6 md:p-8">
             <p className="text-[10px] uppercase tracking-[0.22em] text-accent">
-              Horizon
+              Dreams
             </p>
             <ul className="mt-5 space-y-3">
               {dreams.map((dream) => (

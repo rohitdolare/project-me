@@ -1,6 +1,17 @@
+"use client";
+
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import {
+  motion,
+  useInView,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { useEffect, useRef } from "react";
 import { GlassPanel } from "@/components/glass/GlassPanel";
+import { KnightIcon, pieceForControl } from "@/components/chess/ChessPieces";
 import type { ChessPulseData } from "@/lib/chess";
 import { cn } from "@/lib/utils";
 
@@ -10,7 +21,25 @@ type ChessPulseProps = {
   className?: string;
 };
 
+function CountUp({ value }: { value?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-10%" });
+  const motionValue = useMotionValue(0);
+  const spring = useSpring(motionValue, { stiffness: 80, damping: 20 });
+  const display = useTransform(spring, (v) => Math.round(v).toString());
+
+  useEffect(() => {
+    if (inView && typeof value === "number") motionValue.set(value);
+  }, [inView, value, motionValue]);
+
+  if (typeof value !== "number") return <span>—</span>;
+
+  return <motion.span ref={ref}>{display}</motion.span>;
+}
+
 export function ChessPulse({ data, compact, className }: ChessPulseProps) {
+  const PrimaryIcon = pieceForControl(data.primary?.key ?? "rapid");
+
   if (compact) {
     return (
       <a
@@ -18,7 +47,7 @@ export function ChessPulse({ data, compact, className }: ChessPulseProps) {
         target="_blank"
         rel="noreferrer"
         className={cn(
-          "glass group flex items-center gap-3 rounded-2xl p-3 transition hover:border-accent/40",
+          "glass group flex min-h-[120px] items-center gap-3 rounded-2xl p-3 transition hover:border-accent/40",
           className,
         )}
       >
@@ -26,24 +55,23 @@ export function ChessPulse({ data, compact, className }: ChessPulseProps) {
           <Image
             src={data.avatar}
             alt={data.username}
-            width={44}
-            height={44}
+            width={48}
+            height={48}
             className="rounded-xl object-cover"
           />
         ) : (
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-dim text-xs text-accent">
-            ♞
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-dim">
+            <PrimaryIcon className="h-7 w-7" />
           </div>
         )}
         <div className="min-w-0 flex-1">
           <p className="text-[10px] uppercase tracking-[0.2em] text-accent">
-            Chess pulse {data.online ? "· live" : "· offline"}
+            Chess {data.online ? "· live" : "· offline"}
           </p>
-          <p className="truncate font-medium text-fg">
-            {data.primary?.label ?? "Board"}{" "}
-            <span className="text-accent">
-              {data.primary?.last ?? "—"}
-            </span>
+          <p className="flex items-center gap-1.5 truncate font-medium text-fg">
+            <PrimaryIcon className="h-4 w-4" />
+            {data.primary?.label ?? "Rating"}{" "}
+            <span className="text-accent">{data.primary?.last ?? "—"}</span>
           </p>
           <p className="truncate text-xs text-fg-muted">{data.username}</p>
         </div>
@@ -68,13 +96,13 @@ export function ChessPulse({ data, compact, className }: ChessPulseProps) {
               className="rounded-2xl object-cover"
             />
           ) : (
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-accent-dim text-2xl text-accent">
-              ♞
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-accent-dim">
+              <KnightIcon className="h-9 w-9" />
             </div>
           )}
           <div>
             <p className="text-[10px] uppercase tracking-[0.22em] text-accent">
-              Board · Chess.com {data.online ? "· live" : "· signal offline"}
+              Chess.com {data.online ? "· live ratings" : "· offline"}
             </p>
             <h2 className="display mt-1 text-2xl font-semibold text-fg md:text-3xl">
               {data.username}
@@ -89,7 +117,7 @@ export function ChessPulse({ data, compact, className }: ChessPulseProps) {
           href={data.url}
           target="_blank"
           rel="noreferrer"
-          className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition hover:text-accent"
+          className="glass inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm transition hover:text-accent"
         >
           Open profile <ArrowUpRight size={14} />
         </a>
@@ -97,43 +125,49 @@ export function ChessPulse({ data, compact, className }: ChessPulseProps) {
 
       {data.controls.length > 0 ? (
         <div className="grid gap-px bg-glass-border/40 sm:grid-cols-2 lg:grid-cols-4">
-          {data.controls.map((control) => (
-            <div key={control.key} className="bg-bg-elevated/80 p-5 md:p-6">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-fg-muted">
-                {control.label}
-              </p>
-              <p className="display mt-2 text-3xl font-semibold text-fg">
-                {control.last ?? "—"}
-              </p>
-              <p className="mt-1 text-xs text-fg-muted">
-                Best {control.best ?? "—"}
-              </p>
-              {(control.win != null || control.loss != null) && (
-                <p className="mt-3 text-xs text-fg-muted">
-                  {control.win ?? 0}W · {control.loss ?? 0}L · {control.draw ?? 0}D
+          {data.controls.map((control) => {
+            const Icon = pieceForControl(control.key);
+            return (
+              <div key={control.key} className="bg-bg-elevated/80 p-5 md:p-6">
+                <div className="flex items-center gap-2">
+                  <Icon className="h-5 w-5" />
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-fg-muted">
+                    {control.label}
+                  </p>
+                </div>
+                <p className="display mt-2 text-3xl font-semibold text-fg">
+                  <CountUp value={control.last} />
                 </p>
-              )}
-            </div>
-          ))}
+                <p className="mt-1 text-xs text-fg-muted">
+                  Best {control.best ?? "—"}
+                </p>
+                {(control.win != null || control.loss != null) && (
+                  <p className="mt-3 text-xs text-fg-muted">
+                    {control.win ?? 0}W · {control.loss ?? 0}L · {control.draw ?? 0}D
+                  </p>
+                )}
+              </div>
+            );
+          })}
         </div>
       ) : (
         <div className="px-6 py-8 text-sm text-fg-muted md:px-8">
-          Chess.com signal offline.{" "}
+          Couldn’t load Chess.com right now.{" "}
           <a href={data.url} className="text-accent underline-offset-2 hover:underline">
-            Open profile
+            Open my profile
           </a>{" "}
-          directly.
+          instead.
         </div>
       )}
 
       {data.tacticsHigh != null && (
         <div className="border-t border-glass-border/60 px-6 py-4 text-sm text-fg-muted md:px-8">
-          Tactics peak{" "}
+          Tactics high:{" "}
           <span className="font-medium text-accent">{data.tacticsHigh}</span>
           {data.primary && (
             <>
               {" "}
-              · Primary book {data.primary.label}{" "}
+              · Main mode: {data.primary.label}{" "}
               <span className="text-fg">{data.primary.last}</span>
             </>
           )}

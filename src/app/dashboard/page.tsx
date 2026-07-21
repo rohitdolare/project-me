@@ -14,14 +14,14 @@ import { profile } from "@/content/profile";
 import { getChessPulse } from "@/lib/chess";
 
 export const metadata: Metadata = {
-  title: "Mission Control",
+  title: "Now",
 };
 
 export default async function DashboardPage() {
   const chess = await getChessPulse();
-  const boardField = statusFields.find((f) => f.label === "Board");
+  const boardField = statusFields.find((f) => f.label === "Chess");
   const fields = statusFields.map((field) => {
-    if (field.label !== "Board") return field;
+    if (field.label !== "Chess") return field;
     return {
       ...field,
       value: chess.primary
@@ -36,15 +36,15 @@ export default async function DashboardPage() {
   return (
     <main className="room-shell">
       <RoomHeader
-        room="Mission control"
-        title="Alive status"
-        body={`Signals, not dashboards-for-hire. Updated ${profile.lastUpdated}.`}
+        room="Now"
+        title="What I’m doing right now"
+        body={`A simple live snapshot of my focus. Last updated ${profile.lastUpdated}.`}
       />
 
       <Reveal>
         <GlassPanel strong className="mb-6 p-6 md:p-8">
           <p className="text-[10px] uppercase tracking-[0.24em] text-accent">
-            Primary vector
+            Main focus
           </p>
           <h2 className="display mt-2 text-3xl font-semibold md:text-4xl">
             {currentFocus.primary}
@@ -85,7 +85,7 @@ export default async function DashboardPage() {
         <Reveal>
           <GlassPanel className="p-6">
             <p className="text-[10px] uppercase tracking-[0.22em] text-accent-warm">
-              Atmosphere
+              Also on my mind
             </p>
             <ul className="mt-5 space-y-4">
               {atmosphere.map((item) => (
@@ -106,7 +106,7 @@ export default async function DashboardPage() {
         <Reveal delay={0.08}>
           <GlassPanel className="p-6">
             <p className="text-[10px] uppercase tracking-[0.22em] text-accent">
-              Signal log
+              Recent updates
             </p>
             <ul className="mt-5 space-y-5">
               {signalLog.map((entry) => (

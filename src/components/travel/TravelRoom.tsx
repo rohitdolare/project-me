@@ -12,7 +12,7 @@ const TravelMap = dynamic(
     ssr: false,
     loading: () => (
       <div className="flex h-[380px] items-center justify-center rounded-3xl border border-glass-border bg-bg-elevated text-sm text-fg-muted">
-        Loading atlas…
+        Loading map…
       </div>
     ),
   },
@@ -21,7 +21,7 @@ const TravelMap = dynamic(
 export function TravelRoom() {
   return (
     <main className="room-shell">
-      <RoomHeader room="Atlas · Travel" title={travelIntro.headline} body={travelIntro.body} />
+      <RoomHeader room="Travel" title={travelIntro.headline} body={travelIntro.body} />
 
       <Reveal className="mb-8">
         <TravelMap places={places} />
@@ -31,7 +31,7 @@ export function TravelRoom() {
         <Reveal>
           <GlassPanel className="p-6">
             <p className="text-[10px] uppercase tracking-[0.22em] text-accent">
-              Visited
+              Places I’ve visited
             </p>
             <ul className="mt-5 space-y-4">
               {places.map((place) => (
@@ -54,7 +54,7 @@ export function TravelRoom() {
           <Reveal delay={0.05}>
             <GlassPanel className="p-6">
               <p className="text-[10px] uppercase tracking-[0.22em] text-accent-warm">
-                Trek log
+                Treks
               </p>
               <ul className="mt-5 space-y-4">
                 {treks.map((trek) => (
@@ -73,7 +73,7 @@ export function TravelRoom() {
           <Reveal delay={0.1}>
             <GlassPanel strong className="p-6">
               <p className="text-[10px] uppercase tracking-[0.22em] text-accent">
-                Queued
+                Want to visit next
               </p>
               <ul className="mt-4 space-y-2">
                 {planned.map((item) => (

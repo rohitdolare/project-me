@@ -1,14 +1,14 @@
 export const quotes = [
   {
     text: "I don’t want perfection. I want progress.",
-    context: "Operating principle",
+    context: "How I live",
   },
   {
-    text: "The fear isn’t failure — it’s unused potential.",
-    context: "Shadow",
+    text: "My biggest fear is unused potential — not failure.",
+    context: "What drives me",
   },
   {
-    text: "Act. The spiral can wait.",
-    context: "Counter-spell",
+    text: "Knowing is not enough. I need to act.",
+    context: "What I’m fixing",
   },
 ];

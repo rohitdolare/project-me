@@ -15,7 +15,7 @@ export function TravelMap({ places }: { places: Place[] }) {
   if (!ready) {
     return (
       <div className="flex h-[380px] items-center justify-center rounded-3xl border border-glass-border bg-bg-elevated text-sm text-fg-muted">
-        Loading atlas…
+        Loading map…
       </div>
     );
   }

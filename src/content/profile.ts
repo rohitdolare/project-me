@@ -5,18 +5,19 @@ export const profile = {
   bornLabel: "22 May 2001",
   location: "Kolhapur, Maharashtra",
   biggestInspiration: "Virat Kohli",
-  tagline: "Building the strongest version of myself — in public.",
+  role: "Software engineer in progress",
+  tagline: "I’m building a better version of myself — and documenting it here.",
   portalLine:
-    "Not a résumé. A private world made visible — code, glass, road, lens, mind.",
+    "This is my personal site. Coding, photography, travel, chess, gym, and the habits I’m trying to stick to.",
   becomingLine:
-    "Progress over perfection. Presence over performance. Potential over comfort.",
-  email: "hello@rohitdolare.dev",
+    "I care more about progress than perfection.",
+  email: "rohitdolare01@gmail.com",
   github: "https://github.com",
   chessUsername: "rohit_is_learning",
   chessUrl: "https://www.chess.com/member/rohit_is_learning",
   instagramUrl: "https://www.instagram.com/_r_vision/",
   instagramHandle: "@_r_vision",
   contactInvite:
-    "If you’re building something sharp, walking a long road, or hunting light with a camera — send a signal.",
+    "Want to talk about code, photography, travel, or just say hi? Reach out.",
   lastUpdated: "2026-07-22",
 };

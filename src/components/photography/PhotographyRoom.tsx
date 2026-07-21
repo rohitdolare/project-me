@@ -18,7 +18,7 @@ export function PhotographyRoom() {
   return (
     <main className="room-shell !max-w-7xl">
       <RoomHeader
-        room="Darkroom · Photography"
+        room="Photos"
         title={photoIntro.headline}
         body={photoIntro.body}
       />
@@ -40,13 +40,13 @@ export function PhotographyRoom() {
               </div>
               <div>
                 <p className="text-[10px] uppercase tracking-[0.22em] text-accent">
-                  Lens · Instagram
+                  My Instagram
                 </p>
                 <p className="display mt-1 text-2xl font-semibold text-fg">
                   {profile.instagramHandle}
                 </p>
                 <p className="mt-1 text-sm text-fg-muted">
-                  Live frames live here — open the feed.
+                  Follow for my latest photography.
                 </p>
               </div>
             </div>

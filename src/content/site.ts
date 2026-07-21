@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 export const siteConfig = {
   name: "Rohit Dolare",
-  title: "Rohit Dolare — Living Digital Home",
+  title: "Rohit Dolare — Personal Website",
   description:
-    "A cinematic digital home — code, glass, road, lens, mind. Not a portfolio. A world of becoming.",
+    "Rohit Dolare’s personal website — coding, photography, travel, chess, fitness, and growth.",
   url: "https://rohitdolare.dev",
 };
 
@@ -22,13 +22,46 @@ export const metadataBase: Metadata = {
 };
 
 export const navLinks = [
-  { href: "/", label: "Portal" },
-  { href: "/story", label: "Story" },
-  { href: "/becoming", label: "Becoming" },
-  { href: "/dashboard", label: "Control" },
-  { href: "/coding", label: "Lab" },
-  { href: "/photography", label: "Darkroom" },
-  { href: "/travel", label: "Atlas" },
-  { href: "/habits", label: "Forge" },
-  { href: "/contact", label: "Signal" },
+  { href: "/", label: "Home" },
+  { href: "/story", label: "About" },
+  { href: "/becoming", label: "Growth" },
+  { href: "/dashboard", label: "Now" },
+  { href: "/coding", label: "Projects" },
+  { href: "/photography", label: "Photos" },
+  { href: "/travel", label: "Travel" },
+  { href: "/habits", label: "Habits" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
+export const exploreLinks = [
+  {
+    href: "/dashboard",
+    label: "What I’m doing now",
+    detail: "Current focus, chess rating, and updates",
+  },
+  {
+    href: "/story",
+    label: "About me",
+    detail: "Who I am and what I care about",
+  },
+  {
+    href: "/photography",
+    label: "Photography",
+    detail: "My photos and Instagram @_r_vision",
+  },
+  {
+    href: "/coding",
+    label: "Projects",
+    detail: "Things I’m building and learning",
+  },
+  {
+    href: "/travel",
+    label: "Travel",
+    detail: "Places I’ve been and trips I want",
+  },
+  {
+    href: "/habits",
+    label: "Habits & goals",
+    detail: "Gym, reading, coding, photography",
+  },
 ] as const;

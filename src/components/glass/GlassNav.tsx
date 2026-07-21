@@ -53,7 +53,7 @@ export function GlassNav() {
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="rounded-full p-2 text-fg lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-fg lg:hidden"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={18} /> : <Menu size={18} />}
@@ -87,7 +87,7 @@ export function GlassNav() {
                     href={link.href}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      "display block py-2 text-3xl font-semibold",
+                      "display block min-h-11 py-3 text-3xl font-semibold",
                       pathname === link.href ? "text-accent" : "text-fg",
                     )}
                   >
