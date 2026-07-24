@@ -17,6 +17,18 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: "/story", destination: "/#about", permanent: false },
+      { source: "/becoming", destination: "/#about", permanent: false },
+      { source: "/dashboard", destination: "/", permanent: false },
+      { source: "/coding", destination: "/#projects", permanent: false },
+      { source: "/photography", destination: "/#hobbies", permanent: false },
+      { source: "/travel", destination: "/#hobbies", permanent: false },
+      { source: "/habits", destination: "/#about", permanent: false },
+      { source: "/contact", destination: "/#contact", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

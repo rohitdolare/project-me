@@ -2,29 +2,57 @@ import type { Project } from "@/lib/types";
 
 export const codingIntro = {
   headline: "Projects",
-  body: "Coding is one of the biggest skills I want to master. Here are things I’m building and learning from.",
+  body: "Selected work across React Native and web. Add a new entry to this list to publish it on the site.",
 };
 
+/**
+ * Data-driven project list.
+ * To add a project later, append an object with the Project shape — the UI maps this array automatically.
+ */
 export const projects: Project[] = [
   {
-    title: "This personal website",
-    status: "active",
+    id: "sailaundry-plus-app",
+    title: "SaiLaundry Plus",
     summary:
-      "My digital home — glass UI, live chess stats, photography links, travel map, and life updates.",
-    stack: ["Next.js", "React Three Fiber", "Framer Motion", "Tailwind"],
+      "React Native mobile app for laundry service workflows — orders, status, and customer-facing flows.",
+    stack: ["React Native", "TypeScript", "Android", "iOS"],
+    status: "shipped",
+    href: "https://github.com/rohitdolare/sailaundry-plus-app",
+    featured: true,
+    year: "2024",
+    highlights: [
+      "Cross-platform mobile foundation with community CLI.",
+      "Structured src layout for screens, assets, and tests.",
+    ],
   },
   {
-    title: "Learning by building",
-    status: "active",
+    id: "stockmate-app",
+    title: "StockMate",
     summary:
-      "Small projects to get better at TypeScript, React, APIs, and clean UI.",
-    stack: ["TypeScript", "React", "Node"],
+      "React Native inventory companion backed by Firestore for real-time stock tracking.",
+    stack: ["React Native", "TypeScript", "Firestore"],
+    status: "shipped",
+    href: "https://github.com/rohitdolare/stockmate-app",
+    featured: true,
+    year: "2024",
+    highlights: [
+      "Firebase/Firestore rules and indexes for data safety.",
+      "Mobile-first inventory flows for day-to-day use.",
+    ],
   },
   {
-    title: "Side experiments",
-    status: "paused",
+    id: "sentiment-analysis",
+    title: "Sentiment Analysis",
     summary:
-      "Ideas I’m exploring. Some will grow into real projects later.",
-    stack: ["Various"],
+      "Web app for analyzing text sentiment with form input, SQL-backed storage, and result pages.",
+    stack: ["HTML", "SQL", "JavaScript"],
+    status: "shipped",
+    href: "https://github.com/rohitdolare/sentiment_analysis",
+    featured: false,
+    year: "2022",
+    highlights: [
+      "End-to-end flow from input form to analyzed output.",
+      "Relational schema defined in SQL for persistence.",
+    ],
   },
 ];

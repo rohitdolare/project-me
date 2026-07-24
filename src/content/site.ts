@@ -1,67 +1,89 @@
 import type { Metadata } from "next";
+import { profile } from "@/content/profile";
 
 export const siteConfig = {
   name: "Rohit Dolare",
-  title: "Rohit Dolare — Personal Website",
+  shortName: "Rohit",
+  title: "Rohit Dolare — Full-Stack Product Engineer",
   description:
-    "Rohit Dolare’s personal website — coding, photography, travel, chess, fitness, and growth.",
+    "Full-Stack Product Engineer in Pune specializing in React, React Native, and Node.js. Explore experience, projects, awards, and selected work.",
   url: "https://rohitdolare.dev",
+  locale: "en_IN",
+  keywords: [
+    "Rohit Dolare",
+    "Full-Stack Product Engineer",
+    "React Developer",
+    "React Native Developer",
+    "Node.js",
+    "TypeScript",
+    "Pune",
+    "Software Engineer",
+    "Portfolio",
+  ],
 };
 
 export const metadataBase: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
+  authors: [{ name: profile.name, url: siteConfig.url }],
+  creator: profile.name,
+  publisher: profile.name,
+  keywords: siteConfig.keywords,
+  category: "technology",
+  referrer: "origin-when-cross-origin",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
+    type: "website",
+    locale: siteConfig.locale,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
     title: siteConfig.title,
     description: siteConfig.description,
-    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+    creator: "@_r_vision",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  icons: {
+    icon: [{ url: "/icon", type: "image/png" }],
+    apple: [{ url: "/apple-icon", type: "image/png" }],
+  },
+  manifest: "/manifest.webmanifest",
+  other: {
+    "theme-color": "#05070b",
   },
 };
 
 export const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/story", label: "About" },
-  { href: "/becoming", label: "Growth" },
-  { href: "/dashboard", label: "Now" },
-  { href: "/coding", label: "Projects" },
-  { href: "/photography", label: "Photos" },
-  { href: "/travel", label: "Travel" },
-  { href: "/habits", label: "Habits" },
-  { href: "/contact", label: "Contact" },
-] as const;
-
-export const exploreLinks = [
-  {
-    href: "/dashboard",
-    label: "What I’m doing now",
-    detail: "Current focus, chess rating, and updates",
-  },
-  {
-    href: "/story",
-    label: "About me",
-    detail: "Who I am and what I care about",
-  },
-  {
-    href: "/photography",
-    label: "Photography",
-    detail: "My photos and Instagram @_r_vision",
-  },
-  {
-    href: "/coding",
-    label: "Projects",
-    detail: "Things I’m building and learning",
-  },
-  {
-    href: "/travel",
-    label: "Travel",
-    detail: "Places I’ve been and trips I want",
-  },
-  {
-    href: "/habits",
-    label: "Habits & goals",
-    detail: "Gym, reading, coding, photography",
-  },
+  { href: "/#about", label: "About" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#awards", label: "Awards" },
+  { href: "/#hobbies", label: "Hobbies" },
+  { href: "/#contact", label: "Contact" },
 ] as const;

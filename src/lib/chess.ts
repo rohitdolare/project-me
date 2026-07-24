@@ -1,6 +1,6 @@
 import { profile } from "@/content/profile";
 
-const UA = "RohitDolareDigitalHome/1.0 (personal site; contact via github)";
+const UA = "RohitDolarePortfolio/1.0 (rohitdolare.dev; contact via github)";
 const BASE = "https://api.chess.com/pub/player";
 
 export type ChessTimeControl = {

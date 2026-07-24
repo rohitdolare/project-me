@@ -11,7 +11,12 @@ import {
 } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { GlassPanel } from "@/components/glass/GlassPanel";
-import { KnightIcon, pieceForControl } from "@/components/chess/ChessPieces";
+import {
+  BishopIcon,
+  KnightIcon,
+  PawnIcon,
+  RookIcon,
+} from "@/components/chess/ChessPieces";
 import type { ChessPulseData } from "@/lib/chess";
 import { cn } from "@/lib/utils";
 
@@ -37,8 +42,28 @@ function CountUp({ value }: { value?: number }) {
   return <motion.span ref={ref}>{display}</motion.span>;
 }
 
+function ControlIcon({
+  controlKey,
+  className,
+}: {
+  controlKey: string;
+  className?: string;
+}) {
+  switch (controlKey) {
+    case "blitz":
+      return <BishopIcon className={className} />;
+    case "bullet":
+      return <PawnIcon className={className} />;
+    case "daily":
+      return <RookIcon className={className} />;
+    case "rapid":
+    default:
+      return <KnightIcon className={className} />;
+  }
+}
+
 export function ChessPulse({ data, compact, className }: ChessPulseProps) {
-  const PrimaryIcon = pieceForControl(data.primary?.key ?? "rapid");
+  const primaryKey = data.primary?.key ?? "rapid";
 
   if (compact) {
     return (
@@ -61,7 +86,7 @@ export function ChessPulse({ data, compact, className }: ChessPulseProps) {
           />
         ) : (
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-dim">
-            <PrimaryIcon className="h-7 w-7" />
+            <ControlIcon controlKey={primaryKey} className="h-7 w-7" />
           </div>
         )}
         <div className="min-w-0 flex-1">
@@ -69,7 +94,7 @@ export function ChessPulse({ data, compact, className }: ChessPulseProps) {
             Chess {data.online ? "· live" : "· offline"}
           </p>
           <p className="flex items-center gap-1.5 truncate font-medium text-fg">
-            <PrimaryIcon className="h-4 w-4" />
+            <ControlIcon controlKey={primaryKey} className="h-4 w-4" />
             {data.primary?.label ?? "Rating"}{" "}
             <span className="text-accent">{data.primary?.last ?? "—"}</span>
           </p>
@@ -125,30 +150,27 @@ export function ChessPulse({ data, compact, className }: ChessPulseProps) {
 
       {data.controls.length > 0 ? (
         <div className="grid gap-px bg-glass-border/40 sm:grid-cols-2 lg:grid-cols-4">
-          {data.controls.map((control) => {
-            const Icon = pieceForControl(control.key);
-            return (
-              <div key={control.key} className="bg-bg-elevated/80 p-5 md:p-6">
-                <div className="flex items-center gap-2">
-                  <Icon className="h-5 w-5" />
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-fg-muted">
-                    {control.label}
-                  </p>
-                </div>
-                <p className="display mt-2 text-3xl font-semibold text-fg">
-                  <CountUp value={control.last} />
+          {data.controls.map((control) => (
+            <div key={control.key} className="bg-bg-elevated/80 p-5 md:p-6">
+              <div className="flex items-center gap-2">
+                <ControlIcon controlKey={control.key} className="h-5 w-5" />
+                <p className="text-[10px] uppercase tracking-[0.2em] text-fg-muted">
+                  {control.label}
                 </p>
-                <p className="mt-1 text-xs text-fg-muted">
-                  Best {control.best ?? "—"}
-                </p>
-                {(control.win != null || control.loss != null) && (
-                  <p className="mt-3 text-xs text-fg-muted">
-                    {control.win ?? 0}W · {control.loss ?? 0}L · {control.draw ?? 0}D
-                  </p>
-                )}
               </div>
-            );
-          })}
+              <p className="display mt-2 text-3xl font-semibold text-fg">
+                <CountUp value={control.last} />
+              </p>
+              <p className="mt-1 text-xs text-fg-muted">
+                Best {control.best ?? "—"}
+              </p>
+              {(control.win != null || control.loss != null) && (
+                <p className="mt-3 text-xs text-fg-muted">
+                  {control.win ?? 0}W · {control.loss ?? 0}L · {control.draw ?? 0}D
+                </p>
+              )}
+            </div>
+          ))}
         </div>
       ) : (
         <div className="px-6 py-8 text-sm text-fg-muted md:px-8">

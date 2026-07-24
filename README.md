@@ -1,14 +1,44 @@
-# Living Digital Home
+# Rohit Dolare — Portfolio
 
-A cinematic personal world — not a portfolio.
+Professional single-page portfolio for **Rohit Dolare**, Full-Stack Product Engineer.
 
 ## Stack
 
-- Next.js (App Router)
-- Tailwind CSS
-- Framer Motion + Lenis
-- React Three Fiber / Drei
-- Leaflet (travel atlas)
+- Next.js 16
+- React 19
+- Tailwind CSS 4
+- Framer Motion
+
+## Content
+
+All hire-me content lives in `src/content/`:
+
+| File | Purpose |
+|------|---------|
+| `profile.ts` | Identity, skills, links |
+| `experience.ts` | Work history |
+| `projects.ts` | **Add projects here** — UI maps the array |
+| `awards.ts` | Awards & certifications |
+| `photos.ts` | Photography gallery |
+| `site.ts` | Metadata & nav |
+
+### Adding a project
+
+Append an object to `projects` in `src/content/projects.ts`:
+
+```ts
+{
+  id: "my-new-app",
+  title: "My New App",
+  summary: "Short description.",
+  stack: ["React Native", "TypeScript"],
+  status: "shipped",
+  href: "https://github.com/rohitdolare/my-new-app",
+  featured: true,
+  year: "2026",
+  highlights: ["Optional bullet"],
+}
+```
 
 ## Develop
 
@@ -17,8 +47,4 @@ npm install
 npm run dev
 ```
 
-## Update your life
-
-Edit files in `src/content/` — profile, dashboard signal log, projects, travel, photos, habits.
-
-Replace Unsplash placeholders in `src/content/photos.ts` with your own images under `public/`.
+Open [http://localhost:3000](http://localhost:3000).

@@ -2,45 +2,45 @@ import type { Photo } from "@/lib/types";
 
 export const photoIntro = {
   headline: "Photography",
-  body: "I want to take photos so good that people would use them as wallpapers. Below are sample frames for now — my real work lives on Instagram @_r_vision.",
+  body: "Landscape, street, and macro from @_r_vision — selected frames from the full Instagram gallery.",
 };
 
-/** Temporary gallery — replace with your own photos in /public. */
+/** Real frames from Instagram @_r_vision, stored locally in /public/photos. */
 export const photos: Photo[] = [
   {
-    src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80",
-    alt: "Mountain ridge under cold light",
-    caption: "Mountains in cold light",
-    location: "Mountains",
+    src: "/photos/01-DQhh0JmiKPZ.jpg",
+    alt: "Foggy railway track curving into a forest — The Last Station",
+    caption: "The Last Station",
+    location: "Fog & rails",
   },
   {
-    src: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1600&q=80",
-    alt: "Sun through forest canopy",
-    caption: "Light through trees",
-    location: "Forest",
+    src: "/photos/02-DKyoOixIwQd.jpg",
+    alt: "Multi-tier waterfall through dense green forest",
+    caption: "Therapy",
+    location: "Waterfall",
   },
   {
-    src: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&q=80",
-    alt: "Fog over ridgeline",
-    caption: "Fog on the ridge",
-    location: "Hills",
+    src: "/photos/03-DJedzQJpo1h.jpg",
+    alt: "Tree silhouettes against a soft sunset sky with a bird in flight",
+    caption: "Sunset whispers",
+    location: "Golden hour",
   },
   {
-    src: "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=1600&q=80",
-    alt: "Path through misty woods",
-    caption: "A quiet trail",
-    location: "Trail",
+    src: "/photos/04-DFvicjgowQA.jpg",
+    alt: "Temple island with palm trees reflected in still water",
+    caption: "Temple on the water",
+    location: "Ramdara Temple, Pune",
   },
   {
-    src: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=1600&q=80",
-    alt: "Lake under storm light",
-    caption: "Lake before the storm",
-    location: "Lake",
+    src: "/photos/05-DFvhOgkIcFZ.jpg",
+    alt: "Minimal beach with a lone thatched shack and red flag",
+    caption: "Shoreline quiet",
+    location: "Coast",
   },
   {
-    src: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&q=80",
-    alt: "Mountain lake reflection",
-    caption: "Reflection in still water",
-    location: "Alpine lake",
+    src: "/photos/06-C8kFScOPbm9.jpg",
+    alt: "Small building nestled in dense forest at Rajmachi Point",
+    caption: "In the woods",
+    location: "Rajmachi Point, Lonavala",
   },
 ];

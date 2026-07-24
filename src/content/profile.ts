@@ -1,23 +1,35 @@
 export const profile = {
   name: "Rohit Dolare",
   shortName: "Rohit",
-  born: "2001-05-22",
-  bornLabel: "22 May 2001",
-  location: "Kolhapur, Maharashtra",
-  biggestInspiration: "Virat Kohli",
-  role: "Software engineer in progress",
-  tagline: "I’m building a better version of myself — and documenting it here.",
-  portalLine:
-    "This is my personal site. Coding, photography, travel, chess, gym, and the habits I’m trying to stick to.",
-  becomingLine:
-    "I care more about progress than perfection.",
+  photo: "/profile/rohit-dolare.jpg",
+  location: "Pune, Maharashtra",
+  hometown: "Kolhapur, Maharashtra",
+  role: "Full-Stack Product Engineer",
+  tagline: "React · React Native · Node.js",
+  headline:
+    "Building reliable product experiences across web and mobile.",
+  about:
+    "Full-stack product engineer based in Pune, focused on shipping clean React and React Native interfaces backed by solid Node.js systems. I care about clear product thinking, thoughtful UX, and code that teams can maintain.",
+  skills: [
+    "React",
+    "React Native",
+    "TypeScript",
+    "Node.js",
+    "Next.js",
+    "Firestore",
+    "JavaScript",
+    "HTML/CSS",
+    "REST APIs",
+    "Git",
+  ],
   email: "rohitdolare01@gmail.com",
-  github: "https://github.com",
+  github: "https://github.com/rohitdolare",
+  linkedin: "https://www.linkedin.com/in/rohit-dolare-961a4819b/",
   chessUsername: "rohit_is_learning",
   chessUrl: "https://www.chess.com/member/rohit_is_learning",
   instagramUrl: "https://www.instagram.com/_r_vision/",
   instagramHandle: "@_r_vision",
   contactInvite:
-    "Want to talk about code, photography, travel, or just say hi? Reach out.",
-  lastUpdated: "2026-07-22",
+    "Open to conversations about product engineering, React Native, and full-stack roles.",
+  lastUpdated: "2026-07-24",
 };

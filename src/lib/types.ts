@@ -1,44 +1,38 @@
-export type PillarId =
-  | "physical"
-  | "mental"
-  | "professional"
-  | "emotional"
-  | "creative"
-  | "social";
-
-export type SignalEntry = {
-  date: string;
-  title: string;
-  note: string;
-};
-
-export type StatusField = {
-  label: string;
-  value: string;
-  detail?: string;
-};
-
 export type Project = {
+  id: string;
   title: string;
-  status: "active" | "paused" | "shipped";
   summary: string;
   stack: string[];
-  href?: string;
-};
-
-export type Place = {
-  name: string;
-  lat: number;
-  lng: number;
+  status: "active" | "paused" | "shipped";
+  href: string;
+  demoUrl?: string;
+  featured?: boolean;
   year?: string;
-  note?: string;
+  highlights?: string[];
+  image?: string;
 };
 
-export type Trek = {
-  name: string;
-  region: string;
-  year: string;
-  note: string;
+export type Experience = {
+  id: string;
+  title: string;
+  company: string;
+  type: string;
+  start: string;
+  end: string;
+  location: string;
+  skills: string[];
+  highlights: string[];
+  featuredMoment?: string;
+};
+
+export type Award = {
+  id: string;
+  title: string;
+  org: string;
+  date: string;
+  description: string;
+  kind: "award" | "certification";
+  image?: string;
 };
 
 export type Photo = {
@@ -46,11 +40,4 @@ export type Photo = {
   alt: string;
   caption: string;
   location?: string;
-};
-
-export type Discipline = {
-  id: string;
-  name: string;
-  focus: string;
-  ritual: string;
 };
