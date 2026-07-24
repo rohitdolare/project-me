@@ -109,30 +109,30 @@ export function ChessPulse({ data, compact, className }: ChessPulseProps) {
   }
 
   return (
-    <GlassPanel strong className={cn("overflow-hidden p-0", className)}>
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-glass-border/60 px-6 py-5 md:px-8">
-        <div className="flex items-center gap-4">
+    <GlassPanel strong className={cn("w-full max-w-full overflow-hidden p-0", className)}>
+      <div className="flex flex-col gap-4 border-b border-glass-border/60 px-4 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-5 md:px-8">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
           {data.avatar ? (
             <Image
               src={data.avatar}
               alt={data.username}
               width={64}
               height={64}
-              className="rounded-2xl object-cover"
+              className="h-12 w-12 shrink-0 rounded-xl object-cover sm:h-16 sm:w-16 sm:rounded-2xl"
             />
           ) : (
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-accent-dim">
-              <KnightIcon className="h-9 w-9" />
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-dim sm:h-16 sm:w-16 sm:rounded-2xl">
+              <KnightIcon className="h-7 w-7 sm:h-9 sm:w-9" />
             </div>
           )}
-          <div>
+          <div className="min-w-0 flex-1">
             <p className="text-[10px] uppercase tracking-[0.22em] text-accent">
               Chess.com {data.online ? "· live ratings" : "· offline"}
             </p>
-            <h2 className="display mt-1 text-2xl font-semibold text-fg md:text-3xl">
+            <h2 className="display mt-1 truncate text-xl font-semibold text-fg sm:text-2xl md:text-3xl">
               {data.username}
             </h2>
-            <p className="text-sm text-fg-muted">
+            <p className="truncate text-sm text-fg-muted">
               {data.name ?? "Rohit Dolare"}
               {data.location ? ` · ${data.location}` : ""}
             </p>
@@ -142,30 +142,30 @@ export function ChessPulse({ data, compact, className }: ChessPulseProps) {
           href={data.url}
           target="_blank"
           rel="noreferrer"
-          className="glass inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm transition hover:text-accent"
+          className="glass inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full px-4 py-2 text-sm transition hover:text-accent sm:w-auto"
         >
           Open profile <ArrowUpRight size={14} />
         </a>
       </div>
 
       {data.controls.length > 0 ? (
-        <div className="grid gap-px bg-glass-border/40 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px bg-glass-border/40 lg:grid-cols-4">
           {data.controls.map((control) => (
-            <div key={control.key} className="bg-bg-elevated/80 p-5 md:p-6">
+            <div key={control.key} className="min-w-0 bg-bg-elevated/80 p-4 sm:p-5 md:p-6">
               <div className="flex items-center gap-2">
-                <ControlIcon controlKey={control.key} className="h-5 w-5" />
-                <p className="text-[10px] uppercase tracking-[0.2em] text-fg-muted">
+                <ControlIcon controlKey={control.key} className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
+                <p className="truncate text-[10px] uppercase tracking-[0.2em] text-fg-muted">
                   {control.label}
                 </p>
               </div>
-              <p className="display mt-2 text-3xl font-semibold text-fg">
+              <p className="display mt-2 text-2xl font-semibold text-fg sm:text-3xl">
                 <CountUp value={control.last} />
               </p>
               <p className="mt-1 text-xs text-fg-muted">
                 Best {control.best ?? "—"}
               </p>
               {(control.win != null || control.loss != null) && (
-                <p className="mt-3 text-xs text-fg-muted">
+                <p className="mt-2 text-[11px] text-fg-muted sm:mt-3 sm:text-xs">
                   {control.win ?? 0}W · {control.loss ?? 0}L · {control.draw ?? 0}D
                 </p>
               )}
@@ -173,7 +173,7 @@ export function ChessPulse({ data, compact, className }: ChessPulseProps) {
           ))}
         </div>
       ) : (
-        <div className="px-6 py-8 text-sm text-fg-muted md:px-8">
+        <div className="px-4 py-8 text-sm text-fg-muted sm:px-6 md:px-8">
           Couldn’t load Chess.com right now.{" "}
           <a href={data.url} className="text-accent underline-offset-2 hover:underline">
             Open my profile
@@ -183,7 +183,7 @@ export function ChessPulse({ data, compact, className }: ChessPulseProps) {
       )}
 
       {data.tacticsHigh != null && (
-        <div className="border-t border-glass-border/60 px-6 py-4 text-sm text-fg-muted md:px-8">
+        <div className="border-t border-glass-border/60 px-4 py-4 text-sm text-fg-muted sm:px-6 md:px-8">
           Tactics high:{" "}
           <span className="font-medium text-accent">{data.tacticsHigh}</span>
           {data.primary && (

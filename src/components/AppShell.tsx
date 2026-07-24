@@ -1,5 +1,6 @@
 "use client";
 
+import { ContactFab } from "@/components/ContactFab";
 import { GlassNav } from "@/components/glass/GlassNav";
 import { SiteFooter } from "@/components/glass/SiteFooter";
 import { PageTransition } from "@/components/motion/PageTransition";
@@ -16,6 +17,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <SiteFooter />
         </div>
       </PageTransition>
+      <ContactFab />
     </SmoothScroll>
   );
 }

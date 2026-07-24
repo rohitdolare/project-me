@@ -185,6 +185,8 @@ a {
 .photo-scroll {
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pinch-zoom;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 
@@ -199,27 +201,44 @@ a {
 /* Chess board */
 .chess-board {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  aspect-ratio: 1;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  aspect-ratio: 1 / 1;
   width: 100%;
   max-width: min(22rem, 100%);
+  min-height: 12rem;
   border-radius: 0.5rem;
   overflow: hidden;
   border: 1px solid var(--glass-border);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
   touch-action: manipulation;
+  background: #2a3548;
 }
 
 .chess-square {
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 1;
-  font-size: clamp(0.95rem, 4.2vw, 1.65rem);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  font-size: clamp(1rem, 5.2vw, 1.65rem);
+  line-height: 1;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.chess-piece {
+  display: block;
+  font-family: "Segoe UI Symbol", "Apple Color Emoji", "Noto Sans Symbols", "Noto Sans Symbols 2", sans-serif;
+  font-size: 1em;
+  line-height: 1;
+  pointer-events: none;
 }
 
 .chess-square.light {
@@ -245,5 +264,31 @@ a {
 @media (hover: hover) {
   .chess-square:hover {
     filter: brightness(1.08);
+  }
+}
+
+/* Floating contact FAB */
+.contact-fab-pulse {
+  animation: fab-pulse 2.4s ease-out infinite;
+}
+
+@keyframes fab-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-fab-pulse {
+    animation: none;
   }
 }

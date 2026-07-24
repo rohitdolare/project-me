@@ -23,6 +23,8 @@ export const profile = {
     "Git",
   ],
   email: "rohitdolare01@gmail.com",
+  phone: "9119547096",
+  phoneE164: "+919119547096",
   github: "https://github.com/rohitdolare",
   linkedin: "https://www.linkedin.com/in/rohit-dolare-961a4819b/",
   chessUsername: "rohit_is_learning",

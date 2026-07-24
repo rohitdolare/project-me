@@ -22,7 +22,7 @@ export function HobbiesSection({ chess }: { chess: ChessPulseData }) {
       </Reveal>
 
       <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-2 lg:gap-16">
-        <Reveal delay={0.06}>
+        <Reveal delay={0.06} className="min-w-0">
           <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
             Chess
           </p>
@@ -32,15 +32,15 @@ export function HobbiesSection({ chess }: { chess: ChessPulseData }) {
           <p className="mt-2 mb-5 text-sm text-fg-muted sm:mb-6">
             Interactive board plus live Chess.com stats.
           </p>
-          <div className="mx-auto w-full max-w-sm sm:mx-0">
+          <div className="mx-auto w-full min-w-0 max-w-sm sm:mx-0">
             <InteractiveChessBoard />
           </div>
-          <div className="mt-6 sm:mt-8">
+          <div className="mt-6 min-w-0 sm:mt-8">
             <ChessPulse data={chess} />
           </div>
         </Reveal>
 
-        <Reveal delay={0.12}>
+        <Reveal delay={0.12} className="min-w-0">
           <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
             {photoIntro.headline}
           </p>
@@ -49,15 +49,18 @@ export function HobbiesSection({ chess }: { chess: ChessPulseData }) {
           </h3>
           <p className="mt-2 mb-5 text-sm text-fg-muted sm:mb-6">{photoIntro.body}</p>
 
-          {/* Mobile: horizontal snap strip */}
-          <div className="photo-scroll -mx-4 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0">
+          {/* Mobile: horizontal snap strip — data-lenis-prevent keeps swipe native */}
+          <div
+            data-lenis-prevent
+            className="photo-scroll flex gap-3 overflow-x-auto overscroll-x-contain pb-2 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0"
+          >
             {photos.map((photo, i) => (
               <figure
                 key={photo.src}
                 className={`relative shrink-0 overflow-hidden rounded-lg border border-line ${
                   i === 0
-                    ? "aspect-[4/5] w-[72vw] max-w-xs sm:col-span-2 sm:w-auto sm:max-w-none sm:aspect-[16/10]"
-                    : "aspect-[4/5] w-[58vw] max-w-[14rem] sm:w-auto sm:max-w-none"
+                    ? "aspect-[4/5] w-[min(72vw,18rem)] sm:col-span-2 sm:w-auto sm:max-w-none sm:aspect-[16/10]"
+                    : "aspect-[4/5] w-[min(58vw,14rem)] sm:w-auto sm:max-w-none"
                 }`}
               >
                 <Image

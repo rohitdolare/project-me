@@ -14,6 +14,7 @@ export function JsonLd() {
     jobTitle: profile.role,
     description: siteConfig.description,
     email: profile.email,
+    telephone: profile.phoneE164,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Pune",

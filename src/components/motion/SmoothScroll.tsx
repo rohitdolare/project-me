@@ -9,6 +9,8 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       duration: 1.15,
       smoothWheel: true,
       touchMultiplier: 1.1,
+      // Horizontal strips (Instagram gallery) keep native pan-x
+      allowNestedScroll: true,
     });
 
     let frame = 0;

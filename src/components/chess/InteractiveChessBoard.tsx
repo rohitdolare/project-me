@@ -181,8 +181,8 @@ export function InteractiveChessBoard() {
   };
 
   return (
-    <div className="w-full max-w-sm">
-      <div className="mb-3 flex items-center justify-between text-xs text-fg-muted">
+    <div className="mx-auto w-full max-w-[min(22rem,100%)] sm:mx-0">
+      <div className="mb-3 flex items-center justify-between gap-3 text-xs text-fg-muted">
         <span>
           Turn:{" "}
           <span className="font-medium text-fg capitalize">{turn}</span>
@@ -190,19 +190,14 @@ export function InteractiveChessBoard() {
         <button
           type="button"
           onClick={reset}
-          className="rounded-full border border-line px-3 py-1 transition hover:border-accent/40 hover:text-accent"
+          className="min-h-9 shrink-0 rounded-full border border-line px-3 py-1.5 transition hover:border-accent/40 hover:text-accent"
         >
           Reset
         </button>
       </div>
 
-      <motion.div
-        className="chess-board"
-        initial={{ opacity: 0, scale: 0.96 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      >
+      {/* Avoid whileInView opacity — nested under Reveal/filter it can stay invisible on mobile */}
+      <div className="chess-board" role="grid" aria-label="Interactive chess board">
         {board.map((row, r) =>
           row.map((piece, c) => {
             const light = (r + c) % 2 === 0;
@@ -213,6 +208,7 @@ export function InteractiveChessBoard() {
               <button
                 key={`${r}-${c}`}
                 type="button"
+                role="gridcell"
                 aria-label={`${FILES[c]}${RANKS[r]}${piece ? ` ${piece}` : ""}`}
                 onClick={() => onSquare(r, c)}
                 className={cn(
@@ -225,6 +221,7 @@ export function InteractiveChessBoard() {
                 {piece && (
                   <motion.span
                     key={`${r}-${c}-${piece}`}
+                    className="chess-piece"
                     initial={{ scale: 0.85, opacity: 0.7 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ type: "spring", stiffness: 400, damping: 28 }}
@@ -236,7 +233,7 @@ export function InteractiveChessBoard() {
             );
           }),
         )}
-      </motion.div>
+      </div>
 
       <p className="mt-3 text-xs text-fg-muted">
         Tap a piece, then a highlighted square — a playful board, not a full engine.
